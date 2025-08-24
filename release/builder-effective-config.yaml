@@ -1,0 +1,21 @@
+directories:
+  output: release
+  buildResources: build
+appId: com.yourname.myapp
+productName: MyElectronApp
+asar: true
+extraResources:
+  - from: dist/
+    to: ./
+files:
+  - filter:
+      - dist
+      - electron
+publish:
+  - provider: github
+    owner: sunleehuor
+    repo: electron-patch
+linux:
+  target:
+    - deb
+electronVersion: 37.3.1
