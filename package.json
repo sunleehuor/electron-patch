@@ -1,0 +1,68 @@
+{
+  "name": "my-electron-app",
+  "version": "1.0.1",
+  "main": "electron/main.js",
+  "author": {
+    "name": "Lee",
+    "email": "lee@mail.com"
+  },
+  "homepage": "https://github.com/sunleehuor/electron-patch",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build",
+    "dist": "npm run build && electron-builder",
+    "dist:always": "npm run build && electron-builder --publish always --log-level=debug"
+  },
+  "build": {
+    "appId": "com.yourname.myapp",
+    "productName": "MyElectronApp",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "extraResources": [
+      {
+        "from": "dist/",
+        "to": "./"
+      }
+    ],
+    "files": [
+      "dist",
+      "electron"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "sunleehuor",
+        "repo": "electron-patch"
+      }
+    ],
+    "linux": {
+      "target": [
+        "deb"
+      ]
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.33.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.0",
+    "electron": "^37.3.1",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.33.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.39.1",
+    "vite": "^7.1.2",
+    "wait-on": "^8.0.4"
+  }
+}
